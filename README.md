@@ -48,4 +48,4 @@ There are only 16 quarters, and the held-out set contains two quarters. Model di
 
 ## Submission
 
-Upload this folder to a GitHub repository and submit that repository URL in the course assignment. No repository has been created or uploaded by this project folder.
+The project repository is [KrystalGong888/Databootcamp](https://github.com/KrystalGong888/Databootcamp). Submit this repository URL in the course assignment.
