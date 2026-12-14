@@ -1,51 +1,63 @@
-# USPS Package Services district risk
+# Which ten USPS districts should be reviewed next quarter?
 
-This project asks whether the previous four quarters of a postal district's Package Services on-time percentage can identify districts likely to fall below a 96.5% screening cutoff in the following quarter. The repository contains three executed notebooks, a complete [report](REPORT.md), the source data, and the feature-construction code.
+**NYU Stern · Data Bootcamp · Fall 2026**
 
-## Main finding
+If an operations team has ten reviews per quarter, how well can four quarters of delivery history identify districts about to fall below 96.5% on-time performance? Can the review list also catch new declines?
 
-On held-out FY2026 Q3–Q4, 17 district-quarter results were below 96.5%. Among 10 inspection priorities per quarter, the previous-quarter ranking found 9 of those 17; logistic regression and KNN each found 9; a shallow decision tree found 10; and a random forest found 11. The validation set had a three-way tie and the simplicity tie-break selected the previous-quarter ranking, so this experiment does **not** demonstrate a reliable improvement from machine learning. In FY2026 Q4 alone, the previous-quarter ranking, tree, and forest each found 5 of 8 below-cutoff districts.
+**[Read the full report](REPORT.md)**  ·  [Quarterly data](data/usps_quarterly.csv)  ·  [Model comparison](results/model_comparison.csv)
 
-## Data
+## What we found
 
-`data/usps_quarterly.csv` has 800 district-quarter rows: 50 districts in each quarter from FY2023 Q1 through FY2026 Q4. It was transcribed from the [USPS Service Performance Results](https://about.usps.com/what/performance/service-performance/) Package Services quarterly performance tables. Each row retains its specific source URL. Area and national summary rows were excluded. The source provides district-level percentages, not package-level observations; USPS warns that the measurement may not represent all packages and that its combined Package Services result is unweighted.
+In FY2026 Q3–Q4, 17 of 100 district-quarter observations fell below the cutoff. The random forest found **11 of 17** with 20 reviews. A simple ranking by the last published rate found **9**, and PatchTST found **10**. Every method missed all four new drops. Both of the forest's additional hits were districts already below the cutoff.
 
-The 96.5% figure is the FY2026 **annual** Package Services target. Applying it to each district-quarter is a project screening choice, not a claim that USPS officially grades every quarter at that threshold.
+The simple rule tied for first on validation and led the refitted forest in a six-quarter replay. We recommend keeping that rule as the default and prospectively testing two slots for districts just above the line.
 
-## Repository layout
+![Cumulative share of the 17 below-cutoff cases found at different review budgets](figures/forecast_capacity.png)
 
-| Path | Purpose |
-|---|---|
-| `data/usps_quarterly.csv` | Official district-quarter results and source URLs |
-| `src/usps.py` | Data checks, lagged features, and chronological split |
-| `notebooks/01_eda.ipynb` | Data description, trends, target balance, district variation |
-| `notebooks/02_modeling.ipynb` | Baseline, logistic regression, KNN, tree, forest, lift, held-out results |
-| `notebooks/03_hf_patchtst.ipynb` | Supplementary Hugging Face `Trainer` time-series experiment |
-| `REPORT.md` | Complete project write-up and interpretation |
-| `requirements.txt` | Python dependencies |
-| `requirements-hf.txt` | Additional dependencies for the supplementary notebook |
+## Read the analysis in order
 
-## Reproduce
+| Notebook | Question | Tools |
+|---|---|---|
+| [01 · Exploratory analysis](notebooks/01_eda.ipynb) | How common are shortfalls, and where do they persist? | Data validation, heatmaps, transition rates, correlation, K-means and silhouette scores |
+| [02 · Modeling and decisions](notebooks/02_modeling.ipynb) | Which ranking earns the ten reviews? | Logistic regression, KNN, decision tree, random forest, gain, lift, error analysis and rolling backtests |
+| [03 · Forecasting](notebooks/03_hf_patchtst.ipynb) | Does predicting a continuous rate improve the list? | Hugging Face Datasets, PyTorch, PatchTST, Trainer and the same review budget |
 
-Create a Python environment and run:
+Each notebook includes its code, outputs and interpretation. The [source files](src/) separate feature construction, model definitions and plots from the analysis. The [figures](figures/) and [results](results/) supply the report and live demonstration.
+
+## Data and timing
+
+The [USPS Package Services reports](https://about.usps.com/what/performance/service-performance/) provide 800 observations from 50 districts over 16 fiscal quarters. Each CSV row includes its source URL. USPS reports 96.5% as an annual target for FY2026. Here it serves as a fixed screening cutoff across all years. The ten-review limit is a planning assumption.
+
+Training targets cover FY2024–FY2025. Validation uses FY2026 Q1–Q2 and testing uses Q3–Q4. The primary analysis updates historical inputs after the preceding quarter is published. The rolling backtest also evaluates a quarter-start scenario with a one-quarter reporting delay.
+
+## Run the project
+
+All outputs are saved. You can read the notebooks on GitHub without installing anything. For a local run, open a terminal in the repository root. The saved run used Python 3.14.7 on CPU. Use a fresh virtual environment.
 
 ```bash
-pip install -r requirements.txt
-jupyter lab
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Open and run `notebooks/01_eda.ipynb`, then `notebooks/02_modeling.ipynb`. To run the supplementary model, install `requirements-hf.txt` and open `notebooks/03_hf_patchtst.ipynb`. All three notebooks already contain saved outputs from completed runs. `src/usps.py` uses only values available before the predicted quarter.
+On Windows, use `.venv\Scripts\activate` to activate the environment. The [Streamlit app](app.py) uses the saved rankings. Change the quarter, model and capacity, then reveal outcomes or explore the reserved slots. No training or model downloads are needed for the demo.
 
-## Evaluation design
+For a class demonstration, start with FY2026 Q4, ten reviews and the previous-quarter rule. Show the ranked list before revealing outcomes, then compare it with the forest. The reserved-slot page is a retrospective proposal developed after examining the results, not an independently validated improvement.
 
-Four past quarters create each example. Training targets are FY2024–FY2025; validation targets are FY2026 Q1–Q2; held-out test targets are FY2026 Q3–Q4. The operational metric counts truly below-cutoff districts among the ten highest-risk districts each quarter. The prior-quarter baseline ranks districts by their last observed on-time percentage. Model selection uses validation results only.
+To reproduce all three notebooks, stop Streamlit, keep the same environment and run the following commands.
 
-The previous-quarter binary alert (`last quarter < 96.5%`) flagged 39 of 100 held-out district-quarter examples and caught 13 of 17 below-cutoff cases. This has a different inspection workload from choosing exactly 10 districts each quarter.
+```bash
+python -m pip install -r requirements-hf.txt
+python -m jupyter lab
+```
 
-## Limitations and next steps
+Use **Restart Kernel and Run All Cells** for notebooks 01, 02 and 03 in that order. Notebook 02 writes the rankings and validation metrics used by 03. The forecasting notebook initializes a small PatchTST locally. CPU and library versions may affect the exact scores. To reproduce just the EDA and classical models, the first requirements file is sufficient.
 
-There are only 16 quarters, and the held-out set contains two quarters. Model differences are therefore unstable. District boundaries, service definitions, and measurement methods should be checked before extending the series. Future work should add more history, run rolling-quarter backtests, and assess rankings prospectively.
+After running the notebooks, verify the saved outputs from the repository root.
 
-## Submission
+```bash
+python check_results.py
+```
 
-The project repository is [KrystalGong888/Databootcamp](https://github.com/KrystalGong888/Databootcamp). Submit this repository URL in the course assignment.
+This fast check verifies the data panel, historical input windows, saved test rankings, metrics, reserved-slot choices and rolling baseline. It does not retrain the classifiers or PatchTST; rerun the notebooks for that full reproduction.

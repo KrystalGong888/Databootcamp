@@ -1,57 +1,153 @@
-# Predicting USPS Package Services Districts Below a Service Target
+# Which ten USPS districts should be reviewed next quarter?
 
-## 1. Introduction
+**Data Bootcamp · Fall 2026 · USPS Package Services**
 
-The operational question is: **if USPS could prioritize only ten of its fifty postal districts for additional review each quarter, could a predictive model identify more districts that will fall below 96.5% Package Services on-time performance than a rule based on last quarter?** A useful result would be a ranked inspection list made before the quarter's outcome is known. This project treats 96.5% as a fixed screening cutoff. It is the FY2026 annual target shown in the USPS Package Services reports; applying it to individual quarters and to earlier fiscal years is an analytical choice.
+## 1. The decision
 
-The main finding is cautious. A random forest placed 11 of the 17 below-cutoff district-quarter results in the top ten across held-out FY2026 Q3 and Q4, versus 9 for the previous-quarter ranking. However, the previous-quarter ranking, logistic regression, and random forest tied on the earlier validation set. The simplicity tie-break favored the simpler rule, so the experiment does not justify claiming that machine learning reliably improves inspection choices.
+Imagine that a regional operations team can investigate ten of 50 postal districts each quarter. Which districts should it call first? We use four quarters of on-time delivery history to rank districts by the risk that their next reported rate falls below 96.5%. We also ask a harder question. Can the team identify a district that is still above the cutoff but about to fall below it?
 
-## 2. Data description and source
+**Our recommendation is to start with the lowest recently published rates and test a small change to the review policy.** In the two held-out quarters, the random forest found 11 of 17 shortfalls, compared with nine for the previous-quarter rule. Its two extra hits were both repeat shortfalls. All six approaches missed every new drop. In a longer rolling comparison, the simple rule found more cases than the refitted forest.
 
-The dataset was assembled from the [USPS Service Performance Results](https://about.usps.com/what/performance/service-performance/) pages for quarterly **Package Services** performance. It includes FY2023 Q1 through FY2026 Q4. Each record is one postal district in one fiscal quarter and has the district name, fiscal year, fiscal quarter, reported percentage on time, and its specific official source URL. There are **800 rows**, with exactly **50 districts in each of 16 quarters**. The analysis excludes four area summaries and national summaries. Checks found no missing values, duplicate district-quarter records, or percentages outside 0–100.
+A review means checking local conditions before deciding whether to intervene. The ten-slot budget is a planning assumption. Each review and each shortfall receive equal weight because we have no district-level cost or volume estimates.
 
-USPS describes Package Services as including Media Mail/Library Mail and Bound Printed Matter products. Its published caveats matter: the measured parcels may not represent the entire Package Services population, and the combined result is unweighted. The dataset contains district-level percentages only. It has no package counts, volume weights, operational incidents, weather, or staffing data. Consequently, this project predicts the published district percentage, not the probability that any particular package arrives late.
+## 2. Data and measurement
 
-## 3. Exploratory data analysis
+We assembled **800 district-quarter observations** from 16 [USPS Package Services reports](https://about.usps.com/what/performance/service-performance/), covering FY2023 Q1 through FY2026 Q4. The [source file](data/usps_quarterly.csv) keeps the district, fiscal year, fiscal quarter, on-time percentage and source URL. We excluded area and national summaries. All 50 district labels occur once in every quarter. We found no missing rates, duplicate observations or percentages outside 0–100.
 
-The [EDA notebook](notebooks/01_eda.ipynb) shows the first rows, data checks, quarter trends, a rate distribution, and district summaries. The number of districts below the fixed 96.5% cutoff varied substantially: **50 in FY2025 Q2**, **9 in FY2026 Q3**, and **8 in FY2026 Q4**. The simple mean of district percentages was **97.47% in FY2026 Q4**. That is not the USPS national rate, because each district receives equal weight in the mean. Across all 16 quarters, Hawaii, Puerto Rico, and Alaska had the lowest mean rates; Pennsylvania 1 had the highest.
+The [FY2026 report](https://about.usps.com/what/performance/service-performance/fy2026-q4-package-services-quarterly-performance.html) lists a 96.5% annual target. The [FY2024 report](https://about.usps.com/what/performance/service-performance/fy2024-q4-package-services-quarterly-performance.html) lists 90%. Using 96.5% throughout lets us compare the same outcome across years. **This is our screening rule.** Official targets can change, so a historical observation below this line does not establish a violation. A reported 96.5% meets the cutoff.
 
-These patterns suggest a model should consider the most recent level, short-term change, variability, and quarter of year. They also show why random train/test splitting is inappropriate: it could train on a future quarter while evaluating an earlier one.
+USPS cautions that measured pieces may not represent all Package Services mail and describes its combined result as unweighted. Our unit is a published district percentage. A small district has the same influence as a large one. Estimating the number of delayed parcels would require volume data.
 
-## 4. Models and methods
+## 3. What the data show
 
-Each example uses one district's **four preceding quarters** to predict whether its next quarter's rate is below 96.5%. The nine input features are the four lagged rates, most recent change, four-quarter mean and standard deviation, and sine/cosine encodings of the target quarter. District names identify observations but are not features. All feature values would be available before the predicted quarter.
+### Timing changes what ten reviews can accomplish
 
-The [modeling notebook](notebooks/02_modeling.ipynb) fits four course-level classifiers: standardized, class-weighted logistic regression; standardized 15-neighbor KNN; a depth-three decision tree; and a limited-depth random forest. The benchmark ranks districts by their previous-quarter rate, lowest first. Models were deliberately kept simple because only 400 training examples were available. Their settings were fixed rather than tuned on the test set.
+Across the full sample, 475 of 800 observations fell below the screen. In FY2025 Q2, all 50 districts were below it. Even perfect ranking could reach only one in five of them. In the last two quarters, just nine and eight districts were below it. Ten accurate choices could have covered every case.
 
-The split follows time: **400 training examples** with FY2024–FY2025 target quarters, **100 validation examples** for FY2026 Q1–Q2, and **100 held-out test examples** for FY2026 Q3–Q4. Model choice maximizes the number of below-cutoff districts among the top ten per validation quarter; ties favor the simpler method. The same top-ten measure is then computed once on the test set. We also report recall and lift at 20% inspection capacity. Lift is the top-ten precision divided by that quarter's below-cutoff prevalence.
+![Equal-weight district means and below-cutoff counts across 16 quarters. The last two bars show the test period.](figures/quarterly_trend.png)
 
-The supplementary [Hugging Face PatchTST notebook](notebooks/03_hf_patchtst.ipynb) demonstrates a numerical time-series model trained with `TrainingArguments` and `Trainer`, connecting to the course's electricity forecasting and fine-tuning lessons. It forecasts a percentage and reports a regression loss, so its loss is **not directly comparable** to top-ten classification hits. The model is initialized for four-quarter windows rather than claiming to fine-tune the published checkpoint's weights.
+Q2 had the lowest district mean in each fiscal year. The four-year mean was 93.95% in Q2 and 96.63% in Q4. This motivates comparing the latest rate with the same quarter a year earlier. Four annual cycles give limited evidence about future seasonality. The [district heatmap](figures/district_history.png) shows which declines were widespread.
 
-## 5. Results and interpretation
+### A good rule for repeat cases can miss emerging problems
 
-On validation, the previous-quarter ranking, logistic regression, and random forest each found **19 of the possible 20** below-cutoff districts in the two top-ten lists. The tie-break selected the previous-quarter ranking. The decision tree found 17 and KNN found 14.
+Across 750 consecutive quarter pairs, districts already below the cutoff stayed below 72.6% of the time. Those at or above the cutoff fell below it 32.5% of the time. The first group gives the team a strong starting point. The second group contains the new declines we want to detect.
 
-| Method | FY2026 Q3 hits / 9 | FY2026 Q4 hits / 8 | Total hits / 17 |
-|---|---:|---:|---:|
-| Previous-quarter ranking, selected | 4 | 5 | 9 |
-| Logistic regression | 5 | 4 | 9 |
-| KNN | 5 | 4 | 9 |
-| Shallow decision tree | 5 | 5 | 10 |
-| Random forest | 6 | 5 | 11 |
+![Of 283 observations at or above 96.5%, 92 moved below. Of 467 below, 339 stayed below.](figures/transitions.png)
 
-Each quarterly list has ten districts. On the combined test set, the previous-quarter ranking's 9 hits yield **45% precision among its 20 inspection slots** and **52.9% recall of the 17 below-cutoff outcomes**. The random forest's 11 hits yield **55% precision** and **64.7% recall**. The random forest's average precision over all 100 test examples was 0.605 and its ROC AUC was 0.797; those probability-based measures are secondary to the inspection-capacity question. Its aggregate top-20%-capacity lift is approximately **3.24** (55% precision divided by 17% prevalence), compared with **2.65** for the previous-quarter ranking.
+### Districts have different histories
 
-The results show why business capacity matters. A binary rule that alerts whenever last quarter was below 96.5% produced **39 alerts for 100 held-out observations** and found **13 of the 17** below-cutoff outcomes. It catches more cases than a ten-per-quarter list, but asks the organization to inspect about twice as many districts. In FY2026 Q4, New York 2 recovered from 89.3% to 98.7%, a false alert for a simple previous-quarter rule. Indiana moved from 96.8% to 96.1%, a newly below-cutoff district missed by both the selected ranking and the random forest's top ten. Co-Wy and Ohio 2 were also outside those top-ten lists.
+We standardized each district’s FY2023–FY2025 mean, standard deviation and Q2 gap relative to the other quarters. K-means separated 16 districts averaging 93.51% with a typical within-district standard deviation of 2.64 points from 34 averaging 95.92% with 1.43 points. Two and three clusters had near-identical silhouette scores, both about 0.443. We show [two groups](figures/profiles.png) for ease of interpretation. These profiles describe historical variation and play no role in assigning review slots.
 
-The logistic coefficients and random forest feature importances shown in the modeling notebook are descriptive associations, not causal explanations. The random forest's gain appeared in FY2026 Q3; it **did not improve the FY2026 Q4 top-ten hit count** over the simple rule. With only two held-out quarters, this difference could be unstable.
+## 4. Models and evaluation
 
-## 6. Conclusion and next steps
+We define a shortfall as an observed rate strictly below 96.5%. A new drop is a shortfall following a quarter at or above 96.5%. A repeat follows another shortfall. We calculate those outcomes only for scoring. District names keep each time series together and break ties alphabetically.
 
-The prior-quarter rate is a strong and transparent benchmark. The random forest's held-out ranking is promising, but the validation tie and short history do not support replacing the benchmark yet. The current recommendation is to retain the previous-quarter ranking for a ten-district review list while testing the random forest prospectively as a challenger.
+### Protecting the time order
 
-The next analysis should extend the historical record, confirm district-name and measurement consistency across years, collect operational covariates if available, and use rolling-quarter backtests over more seasons. It should also decide the cost of missed underperforming districts versus unnecessary inspections before choosing an alert threshold or review capacity. The published district rates and 96.5% cutoff should be interpreted with the source limitations above.
+The first four quarters supply history. We split the remaining 600 examples by **target quarter**. A random split could put future outcomes in the training set.
 
-## 7. Course-method connection
+| Split | Target quarters | Examples | Shortfalls | Share |
+|---|---|---:|---:|---:|
+| Train | FY2024 Q1–FY2025 Q4 | 400 | 255 | 63.75% |
+| Validate | FY2026 Q1–Q2 | 100 | 45 | 45% |
+| Test | FY2026 Q3–Q4 | 100 | 17 | 17% |
 
-This work follows the course's [EDA notebook expectations](https://jfkoehler.github.io/bootcamp_fa_26/eda_visualization_group_project.html), [logistic classification](https://jfkoehler.github.io/bootcamp_fa_26/logistic_regression_lesson_updated.html), [decision trees and lift](https://jfkoehler.github.io/bootcamp_fa_26/intro_decision_tree_updated.html), [ensemble comparison](https://jfkoehler.github.io/bootcamp_fa_26/ensemble_learning_lift_gain_b.html), and [time-ordered forecasting splits](https://jfkoehler.github.io/bootcamp_fa_26/electricity_forecasting.html). The optional PatchTST notebook also reflects the course's Hugging Face `Trainer` material.
+Models stay fixed during the main test. As each report becomes available, we update the inputs. For example, a Q4 ranking can use Q3 results after publication. This is a within-quarter screening exercise. Section 6 tests the stricter timing needed for a list prepared on the first day of a quarter.
+
+### Six ways to rank the districts
+
+- **Previous-quarter rate.** Review the ten lowest published rates first. This is the benchmark a manager could reproduce with a spreadsheet.
+- **Logistic regression and KNN.** Fit a linear risk score and a 15-neighbor classifier. Both use standardization fitted on training rows only.
+- **Shallow tree and random forest.** Compare a tree limited to depth three with 200 trees limited to depth four. They can represent interactions between season, recent changes and historical levels. Logistic regression and both tree models use balanced class weights.
+- **PatchTST.** Forecast next quarter’s rate from the four quarterly rates and rank the lowest forecasts first. We trained a small PyTorch model from scratch using the architecture described in the [IBM Granite model card](https://huggingface.co/ibm-granite/granite-timeseries-patchtst). The published checkpoint uses a different number of channels and a much longer history.
+
+The four classifiers use nine predictors. These include the four lagged rates, most recent change, four-quarter mean and standard deviation, and sine and cosine of the target quarter. The [correlations](figures/correlations.png) show overlap between the historical levels and their summaries. PatchTST receives only the four raw values. All approaches face the same dates and review budget.
+
+### Choosing a method
+
+The primary score counts shortfalls among ten selections per quarter. Precision divides hits by reviews, recall divides hits by actual shortfalls, and lift divides precision by the observed shortfall rate. We pool counts across quarters for the reported test metrics. A rule predicting every test observation as above the cutoff would have achieved 83% accuracy while identifying no cases.
+
+On validation, the previous-quarter rule, logistic regression and the forest each found 19 cases in 20 reviews. Their mean quarterly recall also tied. We chose the **previous-quarter rule** for simplicity before comparing test outcomes. The supplementary PatchTST run found 16 validation cases. We did not change the selection after seeing the test results.
+
+## 5. Held-out findings
+
+### The forest gained two cases in one quarter
+
+The two test quarters contain 17 shortfalls in 100 observations. The table compares ten reviews per quarter. Validation counts refer to a separate set of 20 reviews.
+
+| Method | Validation hits | Q3 hits | Q4 hits | Test hits | Precision | Recall | Lift |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Previous-quarter rate | 19 | 4 | 5 | 9 | 45% | 52.9% | 2.65× |
+| Logistic regression | 19 | 5 | 4 | 9 | 45% | 52.9% | 2.65× |
+| K-nearest neighbors | 14 | 5 | 4 | 9 | 45% | 52.9% | 2.65× |
+| Shallow tree | 17 | 5 | 5 | 10 | 50% | 58.8% | 2.94× |
+| Random forest | 19 | 6 | 5 | **11** | **55%** | **64.7%** | **3.24×** |
+| PatchTST | 16 | 5 | 5 | 10 | 50% | 58.8% | 2.94× |
+
+The forest's 55% precision is 3.24 times the 17% test prevalence. Its list included nine reviews of districts that met the cutoff and missed six shortfalls. The previous-quarter list had 11 such reviews and missed eight. Switching from the simple rule to the forest would have added **New York 2** and **Ohio 1** as successful reviews in Q3. Both were already below the line.
+
+The forest’s pooled ROC AUC was 0.797 and its average precision was 0.605. These measures describe rankings across a range of thresholds. They cannot tell the manager whether the tenth review helped. Neither the forest nor the benchmark had ties at the tenth slot. For the shallow tree, different choices among tied districts could yield 10 to 14 hits. That uncertainty makes small differences hard to interpret.
+
+### What the models learned
+
+The [shallow tree](figures/decision_tree.png) first split on the rate four quarters earlier at about 95.45%. The forest assigned that same feature 23.9% of its impurity-based importance. Season is identical for all districts in a given quarter. It can change the overall logistic risk score without changing the order of districts. Trees can use season to decide which historical pattern matters. Correlated predictors share information, so these measures cannot establish the causes of delays.
+
+The [forecasting notebook](notebooks/03_hf_patchtst.ipynb) uses three overlapping two-quarter patches, two attention layers and four heads. Hugging Face Trainer completed **250 optimizer steps** over ten epochs. Mean training loss was 4.5624, final logged training loss was 4.2259 and final validation MSE was 7.5907. Validation MSE varied from 2.91 to 18.55. We retained the fixed schedule. Test mean absolute error was 1.359 percentage points, compared with 1.477 for carrying forward the previous rate. The improvement in forecast accuracy produced one additional hit.
+
+### All four new drops fell outside every top ten
+
+Thirteen of the 17 test cases were repeats. The other four had met the cutoff one quarter earlier. The table shows how far down the priority lists these cases appeared. Smaller ranks receive earlier review.
+
+| Quarter | District | Previous | Actual | Prior-rate rank | Forest rank | PatchTST rank |
+|---|---|---:|---:|---:|---:|---:|
+| FY2026 Q3 | Ia-Ne-Sd | 97.5% | 95.3% | 44 | 33 | 33 |
+| FY2026 Q4 | Indiana | 96.8% | 96.1% | 11 | 20 | 17 |
+| FY2026 Q4 | Ohio 2 | 97.0% | 96.0% | 18 | 15 | 13 |
+| FY2026 Q4 | Co-Wy | 97.8% | 96.3% | 28 | 38 | 31 |
+
+Indiana missed the benchmark list by one place. In contrast, adding a few more reviews would still have missed Ia-Ne-Sd. The right response depends on whether the team wants to find as many current shortfalls as possible or to prioritize emerging risk.
+
+## 6. What would change the decision?
+
+### Review capacity
+
+At five slots per quarter, the benchmark, forest and PatchTST each found eight cases. At 15 each found 12, including one new drop. The forest led at ten. Simply flagging every district below the line last quarter caught 13 of 17 cases, but required 39 reviews, including 30 in Q3. Counting hits without holding workload fixed would reward a much longer list.
+
+![Cumulative gain against the share expected under random selection. The vertical line marks ten reviews per quarter.](figures/forecast_capacity.png)
+
+### Publication timing
+
+The [USPS Office of Inspector General](https://www.uspsoig.gov/focus-areas/service-performance) describes a four-to-six-week publication lag for quarterly scores on the Postal Regulatory Commission website. We replayed FY2025 Q3 through FY2026 Q4 under two information schedules. Each quarter we refitted the forest using only labels available under that schedule and gave each method ten reviews.
+
+| When the list is prepared | Latest rate and training label available | Latest-rate hits | Forest hits |
+|---|---|---:|---:|
+| After the previous report arrives | One quarter earlier | 48 of 60 | 45 of 60 |
+| At the start of the quarter | Two quarters earlier | 44 of 60 | 42 of 60 |
+
+The denominators are review slots. There were 110 actual shortfalls across the six quarters. The rolling test covers different conditions, retrains the forest and overlaps the main test. The simple rule led under both schedules. These results limit confidence in the forest’s two-quarter advantage. They do not measure a causal effect of reporting delays.
+
+### An exploratory change to the policy
+
+After seeing the missed new drops, we tried reserving two slots for districts with the lowest prior rates at or above 96.5%. We filled the other eight by the lowest remaining rates. The choices use only prior data. The policy itself was developed after examining the results, so this is a retrospective exercise.
+
+| FY2026 quarter | Standard hits | Reserved-policy hits | New drops found with reserved slots |
+|---|---:|---:|---|
+| Q1 | 9 | 8 | Texas 1 |
+| Q2 | 10 | 10 | New Jersey and New York 2 |
+| Q3 | 4 | 4 | None |
+| Q4 | 5 | 6 | Indiana |
+| **Full year** | **28** | **28** | **4 of 22 new drops** |
+
+The standard rule found zero new drops that year. The alternative exchanged four repeat hits for four new ones across 40 reviews. Q1 lost a hit and Q4 gained one. A manager who values prevention could test that trade-off prospectively.
+
+## 7. Conclusion and next steps
+
+Use the latest available rate as the starting list. Retain the forest as a comparison. The data show that the team can concentrate reviews on recurring problems, while the harder question of new declines remains open.
+
+1. **Test the two reserved slots prospectively.** Freeze both rules before the next release, save each dated list and compare total hits, new-drop recall and unnecessary reviews over four new quarters.
+2. **Record what an investigation costs.** Track review hours, follow-up actions and the cost of missing a new decline. Use those values to decide how many slots to reserve.
+3. **Improve the inputs.** Check district boundaries and reporting definitions before adding earlier years. Look for volume, staffing and disruption indicators available by the decision date. Evaluate them with the same rolling procedure.
+
+The sample contains just 16 quarters. Districts share shocks, and neighboring training windows overlap. The 100 test rows therefore provide only two distinct test periods. A prospective comparison over additional seasons would carry more weight than another small change in model complexity.
+
+[Exploratory notebook](notebooks/01_eda.ipynb) · [Modeling notebook](notebooks/02_modeling.ipynb) · [Forecasting notebook](notebooks/03_hf_patchtst.ipynb)
