@@ -1,0 +1,501 @@
+quarter,district,previous_rate,actual_rate,below_target,new_drop,model,score,rank
+FY2026 Q3,Alaska,86.4,88.4,1,False,Previous-quarter rate,-86.4,1
+FY2026 Q3,Hawaii,89.3,87.7,1,False,Previous-quarter rate,-89.3,2
+FY2026 Q3,Connecticut,90.8,96.9,0,False,Previous-quarter rate,-90.8,3
+FY2026 Q3,Puerto Rico,90.8,92.5,1,False,Previous-quarter rate,-90.8,4
+FY2026 Q3,Florida 3,91.6,96.1,1,False,Previous-quarter rate,-91.6,5
+FY2026 Q3,Ks-Mo,92.5,97.0,0,False,Previous-quarter rate,-92.5,6
+FY2026 Q3,Nv-Ut,93.1,98.2,0,False,Previous-quarter rate,-93.1,7
+FY2026 Q3,Illinois 1,93.2,96.5,0,False,Previous-quarter rate,-93.2,8
+FY2026 Q3,New York 1,93.3,97.3,0,False,Previous-quarter rate,-93.3,9
+FY2026 Q3,New Jersey,93.6,97.4,0,False,Previous-quarter rate,-93.6,10
+FY2026 Q3,New York 2,94.1,89.3,1,False,Previous-quarter rate,-94.1,11
+FY2026 Q3,Ohio 2,94.2,97.0,0,False,Previous-quarter rate,-94.2,12
+FY2026 Q3,California 4,94.4,98.3,0,False,Previous-quarter rate,-94.4,13
+FY2026 Q3,Ohio 1,94.6,95.2,1,False,Previous-quarter rate,-94.6,14
+FY2026 Q3,Illinois 2,94.7,97.1,0,False,Previous-quarter rate,-94.7,15
+FY2026 Q3,Florida 1,94.8,97.1,0,False,Previous-quarter rate,-94.8,16
+FY2026 Q3,Ky-Wv,95.2,97.6,0,False,Previous-quarter rate,-95.2,17
+FY2026 Q3,Texas 1,95.3,96.9,0,False,Previous-quarter rate,-95.3,18
+FY2026 Q3,Indiana,95.5,96.8,0,False,Previous-quarter rate,-95.5,19
+FY2026 Q3,Michigan 1,95.5,97.6,0,False,Previous-quarter rate,-95.5,20
+FY2026 Q3,Virginia,95.5,96.9,0,False,Previous-quarter rate,-95.5,21
+FY2026 Q3,Ma-Ri,95.7,96.4,1,False,Previous-quarter rate,-95.7,22
+FY2026 Q3,Ar-Ok,95.8,97.8,0,False,Previous-quarter rate,-95.8,23
+FY2026 Q3,South Carolina,95.8,97.1,0,False,Previous-quarter rate,-95.8,24
+FY2026 Q3,California 5,96.0,96.9,0,False,Previous-quarter rate,-96.0,25
+FY2026 Q3,Wisconsin,96.0,94.4,1,False,Previous-quarter rate,-96.0,26
+FY2026 Q3,Washington,96.3,98.1,0,False,Previous-quarter rate,-96.3,27
+FY2026 Q3,California 3,96.4,98.8,0,False,Previous-quarter rate,-96.4,28
+FY2026 Q3,Co-Wy,96.4,97.8,0,False,Previous-quarter rate,-96.4,29
+FY2026 Q3,Me-Nh-Vt,96.4,97.8,0,False,Previous-quarter rate,-96.4,30
+FY2026 Q3,Georgia,96.5,97.9,0,False,Previous-quarter rate,-96.5,31
+FY2026 Q3,De-Pa2,96.6,97.0,0,False,Previous-quarter rate,-96.6,32
+FY2026 Q3,North Carolina,96.6,98.3,0,False,Previous-quarter rate,-96.6,33
+FY2026 Q3,Texas 2,96.6,98.6,0,False,Previous-quarter rate,-96.6,34
+FY2026 Q3,Florida 2,96.8,98.4,0,False,Previous-quarter rate,-96.8,35
+FY2026 Q3,Al-Ms,96.9,98.0,0,False,Previous-quarter rate,-96.9,36
+FY2026 Q3,Louisiana,96.9,97.7,0,False,Previous-quarter rate,-96.9,37
+FY2026 Q3,Tennessee,97.0,98.0,0,False,Previous-quarter rate,-97.0,38
+FY2026 Q3,Az-Nm,97.1,98.7,0,False,Previous-quarter rate,-97.1,39
+FY2026 Q3,Michigan 2,97.1,98.0,0,False,Previous-quarter rate,-97.1,40
+FY2026 Q3,California 2,97.2,98.2,0,False,Previous-quarter rate,-97.2,41
+FY2026 Q3,New York 3,97.2,97.9,0,False,Previous-quarter rate,-97.2,42
+FY2026 Q3,California 1,97.4,98.4,0,False,Previous-quarter rate,-97.4,43
+FY2026 Q3,Ia-Ne-Sd,97.5,95.3,1,True,Previous-quarter rate,-97.5,44
+FY2026 Q3,California 6,97.6,98.9,0,False,Previous-quarter rate,-97.6,45
+FY2026 Q3,Pennsylvania 1,97.6,98.5,0,False,Previous-quarter rate,-97.6,46
+FY2026 Q3,Maryland,97.7,98.1,0,False,Previous-quarter rate,-97.7,47
+FY2026 Q3,Mn-Nd,97.7,98.5,0,False,Previous-quarter rate,-97.7,48
+FY2026 Q3,Texas 3,98.0,98.9,0,False,Previous-quarter rate,-98.0,49
+FY2026 Q3,Id-Mt-Or,98.2,98.5,0,False,Previous-quarter rate,-98.2,50
+FY2026 Q4,Hawaii,87.7,87.1,1,False,Previous-quarter rate,-87.7,1
+FY2026 Q4,Alaska,88.4,91.5,1,False,Previous-quarter rate,-88.4,2
+FY2026 Q4,New York 2,89.3,98.7,0,False,Previous-quarter rate,-89.3,3
+FY2026 Q4,Puerto Rico,92.5,96.1,1,False,Previous-quarter rate,-92.5,4
+FY2026 Q4,Wisconsin,94.4,95.8,1,False,Previous-quarter rate,-94.4,5
+FY2026 Q4,Ohio 1,95.2,96.8,0,False,Previous-quarter rate,-95.2,6
+FY2026 Q4,Ia-Ne-Sd,95.3,97.9,0,False,Previous-quarter rate,-95.3,7
+FY2026 Q4,Florida 3,96.1,94.7,1,False,Previous-quarter rate,-96.1,8
+FY2026 Q4,Ma-Ri,96.4,98.2,0,False,Previous-quarter rate,-96.4,9
+FY2026 Q4,Illinois 1,96.5,97.8,0,False,Previous-quarter rate,-96.5,10
+FY2026 Q4,Indiana,96.8,96.1,1,True,Previous-quarter rate,-96.8,11
+FY2026 Q4,California 5,96.9,98.0,0,False,Previous-quarter rate,-96.9,12
+FY2026 Q4,Connecticut,96.9,98.2,0,False,Previous-quarter rate,-96.9,13
+FY2026 Q4,Texas 1,96.9,98.0,0,False,Previous-quarter rate,-96.9,14
+FY2026 Q4,Virginia,96.9,98.4,0,False,Previous-quarter rate,-96.9,15
+FY2026 Q4,De-Pa2,97.0,97.8,0,False,Previous-quarter rate,-97.0,16
+FY2026 Q4,Ks-Mo,97.0,96.9,0,False,Previous-quarter rate,-97.0,17
+FY2026 Q4,Ohio 2,97.0,96.0,1,True,Previous-quarter rate,-97.0,18
+FY2026 Q4,Florida 1,97.1,97.0,0,False,Previous-quarter rate,-97.1,19
+FY2026 Q4,Illinois 2,97.1,98.2,0,False,Previous-quarter rate,-97.1,20
+FY2026 Q4,South Carolina,97.1,98.4,0,False,Previous-quarter rate,-97.1,21
+FY2026 Q4,New York 1,97.3,98.9,0,False,Previous-quarter rate,-97.3,22
+FY2026 Q4,New Jersey,97.4,98.6,0,False,Previous-quarter rate,-97.4,23
+FY2026 Q4,Ky-Wv,97.6,97.3,0,False,Previous-quarter rate,-97.6,24
+FY2026 Q4,Michigan 1,97.6,97.9,0,False,Previous-quarter rate,-97.6,25
+FY2026 Q4,Louisiana,97.7,98.3,0,False,Previous-quarter rate,-97.7,26
+FY2026 Q4,Ar-Ok,97.8,97.9,0,False,Previous-quarter rate,-97.8,27
+FY2026 Q4,Co-Wy,97.8,96.3,1,True,Previous-quarter rate,-97.8,28
+FY2026 Q4,Me-Nh-Vt,97.8,98.0,0,False,Previous-quarter rate,-97.8,29
+FY2026 Q4,Georgia,97.9,98.2,0,False,Previous-quarter rate,-97.9,30
+FY2026 Q4,New York 3,97.9,98.8,0,False,Previous-quarter rate,-97.9,31
+FY2026 Q4,Al-Ms,98.0,97.2,0,False,Previous-quarter rate,-98.0,32
+FY2026 Q4,Michigan 2,98.0,98.4,0,False,Previous-quarter rate,-98.0,33
+FY2026 Q4,Tennessee,98.0,97.9,0,False,Previous-quarter rate,-98.0,34
+FY2026 Q4,Maryland,98.1,98.2,0,False,Previous-quarter rate,-98.1,35
+FY2026 Q4,Washington,98.1,97.0,0,False,Previous-quarter rate,-98.1,36
+FY2026 Q4,California 2,98.2,98.0,0,False,Previous-quarter rate,-98.2,37
+FY2026 Q4,Nv-Ut,98.2,98.4,0,False,Previous-quarter rate,-98.2,38
+FY2026 Q4,California 4,98.3,97.7,0,False,Previous-quarter rate,-98.3,39
+FY2026 Q4,North Carolina,98.3,98.4,0,False,Previous-quarter rate,-98.3,40
+FY2026 Q4,California 1,98.4,97.6,0,False,Previous-quarter rate,-98.4,41
+FY2026 Q4,Florida 2,98.4,98.5,0,False,Previous-quarter rate,-98.4,42
+FY2026 Q4,Id-Mt-Or,98.5,98.3,0,False,Previous-quarter rate,-98.5,43
+FY2026 Q4,Mn-Nd,98.5,98.3,0,False,Previous-quarter rate,-98.5,44
+FY2026 Q4,Pennsylvania 1,98.5,98.2,0,False,Previous-quarter rate,-98.5,45
+FY2026 Q4,Texas 2,98.6,98.4,0,False,Previous-quarter rate,-98.6,46
+FY2026 Q4,Az-Nm,98.7,98.8,0,False,Previous-quarter rate,-98.7,47
+FY2026 Q4,California 3,98.8,98.6,0,False,Previous-quarter rate,-98.8,48
+FY2026 Q4,California 6,98.9,98.7,0,False,Previous-quarter rate,-98.9,49
+FY2026 Q4,Texas 3,98.9,99.1,0,False,Previous-quarter rate,-98.9,50
+FY2026 Q3,Hawaii,89.3,87.7,1,False,Logistic regression,0.9999952123209314,1
+FY2026 Q3,Alaska,86.4,88.4,1,False,Logistic regression,0.9999658427071825,2
+FY2026 Q3,Florida 3,91.6,96.1,1,False,Logistic regression,0.9746962756978118,3
+FY2026 Q3,Puerto Rico,90.8,92.5,1,False,Logistic regression,0.9742270636940338,4
+FY2026 Q3,Connecticut,90.8,96.9,0,False,Logistic regression,0.8913162372114938,5
+FY2026 Q3,Ks-Mo,92.5,97.0,0,False,Logistic regression,0.8796100707253536,6
+FY2026 Q3,Ohio 2,94.2,97.0,0,False,Logistic regression,0.7579777960897942,7
+FY2026 Q3,Ohio 1,94.6,95.2,1,False,Logistic regression,0.7403484851226975,8
+FY2026 Q3,Illinois 1,93.2,96.5,0,False,Logistic regression,0.7337759479020093,9
+FY2026 Q3,California 5,96.0,96.9,0,False,Logistic regression,0.7303191851506863,10
+FY2026 Q3,Texas 1,95.3,96.9,0,False,Logistic regression,0.6837263176880356,11
+FY2026 Q3,New York 2,94.1,89.3,1,False,Logistic regression,0.658943338516891,12
+FY2026 Q3,California 4,94.4,98.3,0,False,Logistic regression,0.6480838470718397,13
+FY2026 Q3,New York 1,93.3,97.3,0,False,Logistic regression,0.6323382099780415,14
+FY2026 Q3,Florida 1,94.8,97.1,0,False,Logistic regression,0.6285553003602339,15
+FY2026 Q3,Illinois 2,94.7,97.1,0,False,Logistic regression,0.6036406529521167,16
+FY2026 Q3,New Jersey,93.6,97.4,0,False,Logistic regression,0.5601687914852955,17
+FY2026 Q3,Nv-Ut,93.1,98.2,0,False,Logistic regression,0.5572808242084825,18
+FY2026 Q3,Indiana,95.5,96.8,0,False,Logistic regression,0.5381458617458265,19
+FY2026 Q3,Michigan 1,95.5,97.6,0,False,Logistic regression,0.42335480030830164,20
+FY2026 Q3,Wisconsin,96.0,94.4,1,False,Logistic regression,0.3960481622373707,21
+FY2026 Q3,Ky-Wv,95.2,97.6,0,False,Logistic regression,0.3836620902586521,22
+FY2026 Q3,Virginia,95.5,96.9,0,False,Logistic regression,0.3097577313651454,23
+FY2026 Q3,Texas 2,96.6,98.6,0,False,Logistic regression,0.30975704420534717,24
+FY2026 Q3,Ma-Ri,95.7,96.4,1,False,Logistic regression,0.30834569560240815,25
+FY2026 Q3,Washington,96.3,98.1,0,False,Logistic regression,0.29996127035475945,26
+FY2026 Q3,South Carolina,95.8,97.1,0,False,Logistic regression,0.2959458661513195,27
+FY2026 Q3,Co-Wy,96.4,97.8,0,False,Logistic regression,0.2752326532182876,28
+FY2026 Q3,Florida 2,96.8,98.4,0,False,Logistic regression,0.2729385833965449,29
+FY2026 Q3,Al-Ms,96.9,98.0,0,False,Logistic regression,0.26301743556209695,30
+FY2026 Q3,De-Pa2,96.6,97.0,0,False,Logistic regression,0.22061613151002835,31
+FY2026 Q3,California 2,97.2,98.2,0,False,Logistic regression,0.188348456487385,32
+FY2026 Q3,Ar-Ok,95.8,97.8,0,False,Logistic regression,0.18821329898100053,33
+FY2026 Q3,Louisiana,96.9,97.7,0,False,Logistic regression,0.18689211784847276,34
+FY2026 Q3,Ia-Ne-Sd,97.5,95.3,1,True,Logistic regression,0.18614267487396374,35
+FY2026 Q3,California 3,96.4,98.8,0,False,Logistic regression,0.18599317840532692,36
+FY2026 Q3,Michigan 2,97.1,98.0,0,False,Logistic regression,0.18500207888027578,37
+FY2026 Q3,Georgia,96.5,97.9,0,False,Logistic regression,0.177232166123482,38
+FY2026 Q3,North Carolina,96.6,98.3,0,False,Logistic regression,0.1765078923308299,39
+FY2026 Q3,Tennessee,97.0,98.0,0,False,Logistic regression,0.1491636108150413,40
+FY2026 Q3,Me-Nh-Vt,96.4,97.8,0,False,Logistic regression,0.1418075262324012,41
+FY2026 Q3,Az-Nm,97.1,98.7,0,False,Logistic regression,0.13610633342948664,42
+FY2026 Q3,California 1,97.4,98.4,0,False,Logistic regression,0.1174886055988752,43
+FY2026 Q3,New York 3,97.2,97.9,0,False,Logistic regression,0.1141611323387074,44
+FY2026 Q3,Mn-Nd,97.7,98.5,0,False,Logistic regression,0.11099263500013976,45
+FY2026 Q3,California 6,97.6,98.9,0,False,Logistic regression,0.11016086746178108,46
+FY2026 Q3,Maryland,97.7,98.1,0,False,Logistic regression,0.09441662920177665,47
+FY2026 Q3,Pennsylvania 1,97.6,98.5,0,False,Logistic regression,0.09248544819379344,48
+FY2026 Q3,Id-Mt-Or,98.2,98.5,0,False,Logistic regression,0.08002300902390631,49
+FY2026 Q3,Texas 3,98.0,98.9,0,False,Logistic regression,0.0731349825181163,50
+FY2026 Q4,Alaska,88.4,91.5,1,False,Logistic regression,0.9997332766760212,1
+FY2026 Q4,Hawaii,87.7,87.1,1,False,Logistic regression,0.9977312387980103,2
+FY2026 Q4,Puerto Rico,92.5,96.1,1,False,Logistic regression,0.7152436383211062,3
+FY2026 Q4,New York 2,89.3,98.7,0,False,Logistic regression,0.2890411664508155,4
+FY2026 Q4,Ohio 1,95.2,96.8,0,False,Logistic regression,0.14606317535208282,5
+FY2026 Q4,Florida 3,96.1,94.7,1,False,Logistic regression,0.09378952533011682,6
+FY2026 Q4,California 5,96.9,98.0,0,False,Logistic regression,0.08618898108330482,7
+FY2026 Q4,Ks-Mo,97.0,96.9,0,False,Logistic regression,0.08564208552166924,8
+FY2026 Q4,Florida 1,97.1,97.0,0,False,Logistic regression,0.08491735016049824,9
+FY2026 Q4,Texas 1,96.9,98.0,0,False,Logistic regression,0.08292192400396248,10
+FY2026 Q4,Ohio 2,97.0,96.0,1,True,Logistic regression,0.07560348573740187,11
+FY2026 Q4,Wisconsin,94.4,95.8,1,False,Logistic regression,0.07262998225371801,12
+FY2026 Q4,Illinois 2,97.1,98.2,0,False,Logistic regression,0.06891422023464268,13
+FY2026 Q4,Illinois 1,96.5,97.8,0,False,Logistic regression,0.06420182850544316,14
+FY2026 Q4,Connecticut,96.9,98.2,0,False,Logistic regression,0.05806715214100642,15
+FY2026 Q4,Indiana,96.8,96.1,1,True,Logistic regression,0.055390728841142566,16
+FY2026 Q4,New Jersey,97.4,98.6,0,False,Logistic regression,0.03087124832565592,17
+FY2026 Q4,New York 1,97.3,98.9,0,False,Logistic regression,0.029102913675584586,18
+FY2026 Q4,Virginia,96.9,98.4,0,False,Logistic regression,0.027803437892748833,19
+FY2026 Q4,Ia-Ne-Sd,95.3,97.9,0,False,Logistic regression,0.02765069942306733,20
+FY2026 Q4,Ky-Wv,97.6,97.3,0,False,Logistic regression,0.027425280489387957,21
+FY2026 Q4,Ma-Ri,96.4,98.2,0,False,Logistic regression,0.027121707970434693,22
+FY2026 Q4,Michigan 1,97.6,97.9,0,False,Logistic regression,0.025943821457182267,23
+FY2026 Q4,De-Pa2,97.0,97.8,0,False,Logistic regression,0.017912104618162072,24
+FY2026 Q4,South Carolina,97.1,98.4,0,False,Logistic regression,0.017002939404885002,25
+FY2026 Q4,Co-Wy,97.8,96.3,1,True,Logistic regression,0.016150153271041336,26
+FY2026 Q4,Louisiana,97.7,98.3,0,False,Logistic regression,0.01550345414086803,27
+FY2026 Q4,Al-Ms,98.0,97.2,0,False,Logistic regression,0.01491480989898613,28
+FY2026 Q4,Washington,98.1,97.0,0,False,Logistic regression,0.012044214152455207,29
+FY2026 Q4,Michigan 2,98.0,98.4,0,False,Logistic regression,0.011354473262268475,30
+FY2026 Q4,Georgia,97.9,98.2,0,False,Logistic regression,0.010349839063483995,31
+FY2026 Q4,Nv-Ut,98.2,98.4,0,False,Logistic regression,0.010290764106843975,32
+FY2026 Q4,California 2,98.2,98.0,0,False,Logistic regression,0.010045896612477064,33
+FY2026 Q4,Ar-Ok,97.8,97.9,0,False,Logistic regression,0.00933814822804693,34
+FY2026 Q4,Me-Nh-Vt,97.8,98.0,0,False,Logistic regression,0.008724702162643034,35
+FY2026 Q4,Tennessee,98.0,97.9,0,False,Logistic regression,0.008272956775981957,36
+FY2026 Q4,California 4,98.3,97.7,0,False,Logistic regression,0.008271109182208334,37
+FY2026 Q4,Florida 2,98.4,98.5,0,False,Logistic regression,0.007589849415088415,38
+FY2026 Q4,Texas 2,98.6,98.4,0,False,Logistic regression,0.007586326142122768,39
+FY2026 Q4,New York 3,97.9,98.8,0,False,Logistic regression,0.007380970393146293,40
+FY2026 Q4,North Carolina,98.3,98.4,0,False,Logistic regression,0.00728678372958235,41
+FY2026 Q4,Maryland,98.1,98.2,0,False,Logistic regression,0.007117389355867154,42
+FY2026 Q4,Mn-Nd,98.5,98.3,0,False,Logistic regression,0.00585390921416665,43
+FY2026 Q4,Pennsylvania 1,98.5,98.2,0,False,Logistic regression,0.005547276545764267,44
+FY2026 Q4,California 1,98.4,97.6,0,False,Logistic regression,0.005297142700366349,45
+FY2026 Q4,Id-Mt-Or,98.5,98.3,0,False,Logistic regression,0.00486202037338714,46
+FY2026 Q4,California 3,98.8,98.6,0,False,Logistic regression,0.004836936970143869,47
+FY2026 Q4,Az-Nm,98.7,98.8,0,False,Logistic regression,0.00446511680112202,48
+FY2026 Q4,Texas 3,98.9,99.1,0,False,Logistic regression,0.003913976587275034,49
+FY2026 Q4,California 6,98.9,98.7,0,False,Logistic regression,0.0038012594642506422,50
+FY2026 Q3,Alaska,86.4,88.4,1,False,K-nearest neighbors,1.0,1
+FY2026 Q3,Florida 3,91.6,96.1,1,False,K-nearest neighbors,1.0,2
+FY2026 Q3,Hawaii,89.3,87.7,1,False,K-nearest neighbors,1.0,3
+FY2026 Q3,Ks-Mo,92.5,97.0,0,False,K-nearest neighbors,1.0,4
+FY2026 Q3,Ohio 2,94.2,97.0,0,False,K-nearest neighbors,1.0,5
+FY2026 Q3,Florida 1,94.8,97.1,0,False,K-nearest neighbors,0.9333333333333333,6
+FY2026 Q3,Illinois 1,93.2,96.5,0,False,K-nearest neighbors,0.9333333333333333,7
+FY2026 Q3,Illinois 2,94.7,97.1,0,False,K-nearest neighbors,0.9333333333333333,8
+FY2026 Q3,Puerto Rico,90.8,92.5,1,False,K-nearest neighbors,0.9333333333333333,9
+FY2026 Q3,New York 2,94.1,89.3,1,False,K-nearest neighbors,0.8666666666666667,10
+FY2026 Q3,Ohio 1,94.6,95.2,1,False,K-nearest neighbors,0.8666666666666667,11
+FY2026 Q3,Texas 1,95.3,96.9,0,False,K-nearest neighbors,0.8666666666666667,12
+FY2026 Q3,California 4,94.4,98.3,0,False,K-nearest neighbors,0.8,13
+FY2026 Q3,New Jersey,93.6,97.4,0,False,K-nearest neighbors,0.8,14
+FY2026 Q3,Nv-Ut,93.1,98.2,0,False,K-nearest neighbors,0.8,15
+FY2026 Q3,California 5,96.0,96.9,0,False,K-nearest neighbors,0.7333333333333333,16
+FY2026 Q3,Connecticut,90.8,96.9,0,False,K-nearest neighbors,0.7333333333333333,17
+FY2026 Q3,New York 1,93.3,97.3,0,False,K-nearest neighbors,0.7333333333333333,18
+FY2026 Q3,Michigan 1,95.5,97.6,0,False,K-nearest neighbors,0.6666666666666666,19
+FY2026 Q3,Indiana,95.5,96.8,0,False,K-nearest neighbors,0.6,20
+FY2026 Q3,Wisconsin,96.0,94.4,1,False,K-nearest neighbors,0.5333333333333333,21
+FY2026 Q3,Florida 2,96.8,98.4,0,False,K-nearest neighbors,0.4,22
+FY2026 Q3,Ky-Wv,95.2,97.6,0,False,K-nearest neighbors,0.4,23
+FY2026 Q3,Ma-Ri,95.7,96.4,1,False,K-nearest neighbors,0.4,24
+FY2026 Q3,Louisiana,96.9,97.7,0,False,K-nearest neighbors,0.3333333333333333,25
+FY2026 Q3,South Carolina,95.8,97.1,0,False,K-nearest neighbors,0.3333333333333333,26
+FY2026 Q3,Virginia,95.5,96.9,0,False,K-nearest neighbors,0.3333333333333333,27
+FY2026 Q3,Ar-Ok,95.8,97.8,0,False,K-nearest neighbors,0.26666666666666666,28
+FY2026 Q3,California 3,96.4,98.8,0,False,K-nearest neighbors,0.26666666666666666,29
+FY2026 Q3,De-Pa2,96.6,97.0,0,False,K-nearest neighbors,0.26666666666666666,30
+FY2026 Q3,Georgia,96.5,97.9,0,False,K-nearest neighbors,0.26666666666666666,31
+FY2026 Q3,Michigan 2,97.1,98.0,0,False,K-nearest neighbors,0.26666666666666666,32
+FY2026 Q3,Texas 2,96.6,98.6,0,False,K-nearest neighbors,0.26666666666666666,33
+FY2026 Q3,Al-Ms,96.9,98.0,0,False,K-nearest neighbors,0.2,34
+FY2026 Q3,Az-Nm,97.1,98.7,0,False,K-nearest neighbors,0.2,35
+FY2026 Q3,California 1,97.4,98.4,0,False,K-nearest neighbors,0.2,36
+FY2026 Q3,California 2,97.2,98.2,0,False,K-nearest neighbors,0.2,37
+FY2026 Q3,California 6,97.6,98.9,0,False,K-nearest neighbors,0.2,38
+FY2026 Q3,Co-Wy,96.4,97.8,0,False,K-nearest neighbors,0.2,39
+FY2026 Q3,Ia-Ne-Sd,97.5,95.3,1,True,K-nearest neighbors,0.2,40
+FY2026 Q3,Maryland,97.7,98.1,0,False,K-nearest neighbors,0.2,41
+FY2026 Q3,Me-Nh-Vt,96.4,97.8,0,False,K-nearest neighbors,0.2,42
+FY2026 Q3,Mn-Nd,97.7,98.5,0,False,K-nearest neighbors,0.2,43
+FY2026 Q3,New York 3,97.2,97.9,0,False,K-nearest neighbors,0.2,44
+FY2026 Q3,North Carolina,96.6,98.3,0,False,K-nearest neighbors,0.2,45
+FY2026 Q3,Pennsylvania 1,97.6,98.5,0,False,K-nearest neighbors,0.2,46
+FY2026 Q3,Tennessee,97.0,98.0,0,False,K-nearest neighbors,0.2,47
+FY2026 Q3,Texas 3,98.0,98.9,0,False,K-nearest neighbors,0.2,48
+FY2026 Q3,Washington,96.3,98.1,0,False,K-nearest neighbors,0.2,49
+FY2026 Q3,Id-Mt-Or,98.2,98.5,0,False,K-nearest neighbors,0.13333333333333333,50
+FY2026 Q4,Alaska,88.4,91.5,1,False,K-nearest neighbors,1.0,1
+FY2026 Q4,Hawaii,87.7,87.1,1,False,K-nearest neighbors,1.0,2
+FY2026 Q4,New York 2,89.3,98.7,0,False,K-nearest neighbors,0.7333333333333333,3
+FY2026 Q4,Puerto Rico,92.5,96.1,1,False,K-nearest neighbors,0.7333333333333333,4
+FY2026 Q4,Florida 3,96.1,94.7,1,False,K-nearest neighbors,0.4,5
+FY2026 Q4,Connecticut,96.9,98.2,0,False,K-nearest neighbors,0.3333333333333333,6
+FY2026 Q4,California 5,96.9,98.0,0,False,K-nearest neighbors,0.2,7
+FY2026 Q4,Florida 1,97.1,97.0,0,False,K-nearest neighbors,0.2,8
+FY2026 Q4,Ohio 1,95.2,96.8,0,False,K-nearest neighbors,0.2,9
+FY2026 Q4,California 4,98.3,97.7,0,False,K-nearest neighbors,0.13333333333333333,10
+FY2026 Q4,Illinois 1,96.5,97.8,0,False,K-nearest neighbors,0.13333333333333333,11
+FY2026 Q4,Ks-Mo,97.0,96.9,0,False,K-nearest neighbors,0.13333333333333333,12
+FY2026 Q4,New Jersey,97.4,98.6,0,False,K-nearest neighbors,0.13333333333333333,13
+FY2026 Q4,New York 1,97.3,98.9,0,False,K-nearest neighbors,0.13333333333333333,14
+FY2026 Q4,Nv-Ut,98.2,98.4,0,False,K-nearest neighbors,0.13333333333333333,15
+FY2026 Q4,Texas 1,96.9,98.0,0,False,K-nearest neighbors,0.13333333333333333,16
+FY2026 Q4,Wisconsin,94.4,95.8,1,False,K-nearest neighbors,0.13333333333333333,17
+FY2026 Q4,Illinois 2,97.1,98.2,0,False,K-nearest neighbors,0.06666666666666667,18
+FY2026 Q4,Indiana,96.8,96.1,1,True,K-nearest neighbors,0.06666666666666667,19
+FY2026 Q4,Ohio 2,97.0,96.0,1,True,K-nearest neighbors,0.06666666666666667,20
+FY2026 Q4,Al-Ms,98.0,97.2,0,False,K-nearest neighbors,0.0,21
+FY2026 Q4,Ar-Ok,97.8,97.9,0,False,K-nearest neighbors,0.0,22
+FY2026 Q4,Az-Nm,98.7,98.8,0,False,K-nearest neighbors,0.0,23
+FY2026 Q4,California 1,98.4,97.6,0,False,K-nearest neighbors,0.0,24
+FY2026 Q4,California 2,98.2,98.0,0,False,K-nearest neighbors,0.0,25
+FY2026 Q4,California 3,98.8,98.6,0,False,K-nearest neighbors,0.0,26
+FY2026 Q4,California 6,98.9,98.7,0,False,K-nearest neighbors,0.0,27
+FY2026 Q4,Co-Wy,97.8,96.3,1,True,K-nearest neighbors,0.0,28
+FY2026 Q4,De-Pa2,97.0,97.8,0,False,K-nearest neighbors,0.0,29
+FY2026 Q4,Florida 2,98.4,98.5,0,False,K-nearest neighbors,0.0,30
+FY2026 Q4,Georgia,97.9,98.2,0,False,K-nearest neighbors,0.0,31
+FY2026 Q4,Ia-Ne-Sd,95.3,97.9,0,False,K-nearest neighbors,0.0,32
+FY2026 Q4,Id-Mt-Or,98.5,98.3,0,False,K-nearest neighbors,0.0,33
+FY2026 Q4,Ky-Wv,97.6,97.3,0,False,K-nearest neighbors,0.0,34
+FY2026 Q4,Louisiana,97.7,98.3,0,False,K-nearest neighbors,0.0,35
+FY2026 Q4,Ma-Ri,96.4,98.2,0,False,K-nearest neighbors,0.0,36
+FY2026 Q4,Maryland,98.1,98.2,0,False,K-nearest neighbors,0.0,37
+FY2026 Q4,Me-Nh-Vt,97.8,98.0,0,False,K-nearest neighbors,0.0,38
+FY2026 Q4,Michigan 1,97.6,97.9,0,False,K-nearest neighbors,0.0,39
+FY2026 Q4,Michigan 2,98.0,98.4,0,False,K-nearest neighbors,0.0,40
+FY2026 Q4,Mn-Nd,98.5,98.3,0,False,K-nearest neighbors,0.0,41
+FY2026 Q4,New York 3,97.9,98.8,0,False,K-nearest neighbors,0.0,42
+FY2026 Q4,North Carolina,98.3,98.4,0,False,K-nearest neighbors,0.0,43
+FY2026 Q4,Pennsylvania 1,98.5,98.2,0,False,K-nearest neighbors,0.0,44
+FY2026 Q4,South Carolina,97.1,98.4,0,False,K-nearest neighbors,0.0,45
+FY2026 Q4,Tennessee,98.0,97.9,0,False,K-nearest neighbors,0.0,46
+FY2026 Q4,Texas 2,98.6,98.4,0,False,K-nearest neighbors,0.0,47
+FY2026 Q4,Texas 3,98.9,99.1,0,False,K-nearest neighbors,0.0,48
+FY2026 Q4,Virginia,96.9,98.4,0,False,K-nearest neighbors,0.0,49
+FY2026 Q4,Washington,98.1,97.0,0,False,K-nearest neighbors,0.0,50
+FY2026 Q3,Alaska,86.4,88.4,1,False,Shallow tree,1.0,1
+FY2026 Q3,Florida 3,91.6,96.1,1,False,Shallow tree,1.0,2
+FY2026 Q3,Hawaii,89.3,87.7,1,False,Shallow tree,1.0,3
+FY2026 Q3,Ks-Mo,92.5,97.0,0,False,Shallow tree,1.0,4
+FY2026 Q3,Ohio 1,94.6,95.2,1,False,Shallow tree,1.0,5
+FY2026 Q3,Puerto Rico,90.8,92.5,1,False,Shallow tree,1.0,6
+FY2026 Q3,Illinois 1,93.2,96.5,0,False,Shallow tree,0.7992125984251967,7
+FY2026 Q3,Illinois 2,94.7,97.1,0,False,Shallow tree,0.7992125984251967,8
+FY2026 Q3,Indiana,95.5,96.8,0,False,Shallow tree,0.7992125984251967,9
+FY2026 Q3,Michigan 1,95.5,97.6,0,False,Shallow tree,0.7992125984251967,10
+FY2026 Q3,New Jersey,93.6,97.4,0,False,Shallow tree,0.7992125984251967,11
+FY2026 Q3,New York 2,94.1,89.3,1,False,Shallow tree,0.7992125984251967,12
+FY2026 Q3,Ohio 2,94.2,97.0,0,False,Shallow tree,0.7992125984251967,13
+FY2026 Q3,Wisconsin,96.0,94.4,1,False,Shallow tree,0.7992125984251967,14
+FY2026 Q3,California 4,94.4,98.3,0,False,Shallow tree,0.640507518796993,15
+FY2026 Q3,California 5,96.0,96.9,0,False,Shallow tree,0.640507518796993,16
+FY2026 Q3,Connecticut,90.8,96.9,0,False,Shallow tree,0.640507518796993,17
+FY2026 Q3,New York 1,93.3,97.3,0,False,Shallow tree,0.640507518796993,18
+FY2026 Q3,Nv-Ut,93.1,98.2,0,False,Shallow tree,0.640507518796993,19
+FY2026 Q3,Florida 1,94.8,97.1,0,False,Shallow tree,0.5144958892254442,20
+FY2026 Q3,Louisiana,96.9,97.7,0,False,Shallow tree,0.5144958892254442,21
+FY2026 Q3,Texas 1,95.3,96.9,0,False,Shallow tree,0.5144958892254442,22
+FY2026 Q3,Al-Ms,96.9,98.0,0,False,Shallow tree,0.32440388578157237,23
+FY2026 Q3,Ar-Ok,95.8,97.8,0,False,Shallow tree,0.32440388578157237,24
+FY2026 Q3,Az-Nm,97.1,98.7,0,False,Shallow tree,0.32440388578157237,25
+FY2026 Q3,California 1,97.4,98.4,0,False,Shallow tree,0.32440388578157237,26
+FY2026 Q3,California 2,97.2,98.2,0,False,Shallow tree,0.32440388578157237,27
+FY2026 Q3,California 3,96.4,98.8,0,False,Shallow tree,0.32440388578157237,28
+FY2026 Q3,California 6,97.6,98.9,0,False,Shallow tree,0.32440388578157237,29
+FY2026 Q3,Co-Wy,96.4,97.8,0,False,Shallow tree,0.32440388578157237,30
+FY2026 Q3,De-Pa2,96.6,97.0,0,False,Shallow tree,0.32440388578157237,31
+FY2026 Q3,Florida 2,96.8,98.4,0,False,Shallow tree,0.32440388578157237,32
+FY2026 Q3,Georgia,96.5,97.9,0,False,Shallow tree,0.32440388578157237,33
+FY2026 Q3,Ia-Ne-Sd,97.5,95.3,1,True,Shallow tree,0.32440388578157237,34
+FY2026 Q3,Id-Mt-Or,98.2,98.5,0,False,Shallow tree,0.32440388578157237,35
+FY2026 Q3,Ky-Wv,95.2,97.6,0,False,Shallow tree,0.32440388578157237,36
+FY2026 Q3,Ma-Ri,95.7,96.4,1,False,Shallow tree,0.32440388578157237,37
+FY2026 Q3,Maryland,97.7,98.1,0,False,Shallow tree,0.32440388578157237,38
+FY2026 Q3,Me-Nh-Vt,96.4,97.8,0,False,Shallow tree,0.32440388578157237,39
+FY2026 Q3,Michigan 2,97.1,98.0,0,False,Shallow tree,0.32440388578157237,40
+FY2026 Q3,Mn-Nd,97.7,98.5,0,False,Shallow tree,0.32440388578157237,41
+FY2026 Q3,New York 3,97.2,97.9,0,False,Shallow tree,0.32440388578157237,42
+FY2026 Q3,North Carolina,96.6,98.3,0,False,Shallow tree,0.32440388578157237,43
+FY2026 Q3,Pennsylvania 1,97.6,98.5,0,False,Shallow tree,0.32440388578157237,44
+FY2026 Q3,South Carolina,95.8,97.1,0,False,Shallow tree,0.32440388578157237,45
+FY2026 Q3,Tennessee,97.0,98.0,0,False,Shallow tree,0.32440388578157237,46
+FY2026 Q3,Texas 2,96.6,98.6,0,False,Shallow tree,0.32440388578157237,47
+FY2026 Q3,Texas 3,98.0,98.9,0,False,Shallow tree,0.32440388578157237,48
+FY2026 Q3,Virginia,95.5,96.9,0,False,Shallow tree,0.32440388578157237,49
+FY2026 Q3,Washington,96.3,98.1,0,False,Shallow tree,0.32440388578157237,50
+FY2026 Q4,Alaska,88.4,91.5,1,False,Shallow tree,1.0,1
+FY2026 Q4,Hawaii,87.7,87.1,1,False,Shallow tree,1.0,2
+FY2026 Q4,Puerto Rico,92.5,96.1,1,False,Shallow tree,1.0,3
+FY2026 Q4,California 4,98.3,97.7,0,False,Shallow tree,0.5144958892254442,4
+FY2026 Q4,Connecticut,96.9,98.2,0,False,Shallow tree,0.5144958892254442,5
+FY2026 Q4,Florida 3,96.1,94.7,1,False,Shallow tree,0.5144958892254442,6
+FY2026 Q4,New York 2,89.3,98.7,0,False,Shallow tree,0.4802547770700635,7
+FY2026 Q4,Wisconsin,94.4,95.8,1,False,Shallow tree,0.4802547770700635,8
+FY2026 Q4,Al-Ms,98.0,97.2,0,False,Shallow tree,0.0411493437389145,9
+FY2026 Q4,Ar-Ok,97.8,97.9,0,False,Shallow tree,0.0411493437389145,10
+FY2026 Q4,Az-Nm,98.7,98.8,0,False,Shallow tree,0.0411493437389145,11
+FY2026 Q4,California 1,98.4,97.6,0,False,Shallow tree,0.0411493437389145,12
+FY2026 Q4,California 2,98.2,98.0,0,False,Shallow tree,0.0411493437389145,13
+FY2026 Q4,California 3,98.8,98.6,0,False,Shallow tree,0.0411493437389145,14
+FY2026 Q4,California 5,96.9,98.0,0,False,Shallow tree,0.0411493437389145,15
+FY2026 Q4,California 6,98.9,98.7,0,False,Shallow tree,0.0411493437389145,16
+FY2026 Q4,Co-Wy,97.8,96.3,1,True,Shallow tree,0.0411493437389145,17
+FY2026 Q4,De-Pa2,97.0,97.8,0,False,Shallow tree,0.0411493437389145,18
+FY2026 Q4,Florida 1,97.1,97.0,0,False,Shallow tree,0.0411493437389145,19
+FY2026 Q4,Florida 2,98.4,98.5,0,False,Shallow tree,0.0411493437389145,20
+FY2026 Q4,Georgia,97.9,98.2,0,False,Shallow tree,0.0411493437389145,21
+FY2026 Q4,Ia-Ne-Sd,95.3,97.9,0,False,Shallow tree,0.0411493437389145,22
+FY2026 Q4,Id-Mt-Or,98.5,98.3,0,False,Shallow tree,0.0411493437389145,23
+FY2026 Q4,Illinois 1,96.5,97.8,0,False,Shallow tree,0.0411493437389145,24
+FY2026 Q4,Illinois 2,97.1,98.2,0,False,Shallow tree,0.0411493437389145,25
+FY2026 Q4,Indiana,96.8,96.1,1,True,Shallow tree,0.0411493437389145,26
+FY2026 Q4,Ks-Mo,97.0,96.9,0,False,Shallow tree,0.0411493437389145,27
+FY2026 Q4,Ky-Wv,97.6,97.3,0,False,Shallow tree,0.0411493437389145,28
+FY2026 Q4,Louisiana,97.7,98.3,0,False,Shallow tree,0.0411493437389145,29
+FY2026 Q4,Ma-Ri,96.4,98.2,0,False,Shallow tree,0.0411493437389145,30
+FY2026 Q4,Maryland,98.1,98.2,0,False,Shallow tree,0.0411493437389145,31
+FY2026 Q4,Me-Nh-Vt,97.8,98.0,0,False,Shallow tree,0.0411493437389145,32
+FY2026 Q4,Michigan 1,97.6,97.9,0,False,Shallow tree,0.0411493437389145,33
+FY2026 Q4,Michigan 2,98.0,98.4,0,False,Shallow tree,0.0411493437389145,34
+FY2026 Q4,Mn-Nd,98.5,98.3,0,False,Shallow tree,0.0411493437389145,35
+FY2026 Q4,New Jersey,97.4,98.6,0,False,Shallow tree,0.0411493437389145,36
+FY2026 Q4,New York 1,97.3,98.9,0,False,Shallow tree,0.0411493437389145,37
+FY2026 Q4,New York 3,97.9,98.8,0,False,Shallow tree,0.0411493437389145,38
+FY2026 Q4,North Carolina,98.3,98.4,0,False,Shallow tree,0.0411493437389145,39
+FY2026 Q4,Nv-Ut,98.2,98.4,0,False,Shallow tree,0.0411493437389145,40
+FY2026 Q4,Ohio 1,95.2,96.8,0,False,Shallow tree,0.0411493437389145,41
+FY2026 Q4,Ohio 2,97.0,96.0,1,True,Shallow tree,0.0411493437389145,42
+FY2026 Q4,Pennsylvania 1,98.5,98.2,0,False,Shallow tree,0.0411493437389145,43
+FY2026 Q4,South Carolina,97.1,98.4,0,False,Shallow tree,0.0411493437389145,44
+FY2026 Q4,Tennessee,98.0,97.9,0,False,Shallow tree,0.0411493437389145,45
+FY2026 Q4,Texas 1,96.9,98.0,0,False,Shallow tree,0.0411493437389145,46
+FY2026 Q4,Texas 2,98.6,98.4,0,False,Shallow tree,0.0411493437389145,47
+FY2026 Q4,Texas 3,98.9,99.1,0,False,Shallow tree,0.0411493437389145,48
+FY2026 Q4,Virginia,96.9,98.4,0,False,Shallow tree,0.0411493437389145,49
+FY2026 Q4,Washington,98.1,97.0,0,False,Shallow tree,0.0411493437389145,50
+FY2026 Q3,Alaska,86.4,88.4,1,False,Random forest,0.9530356811114831,1
+FY2026 Q3,Puerto Rico,90.8,92.5,1,False,Random forest,0.9433306857489206,2
+FY2026 Q3,Florida 3,91.6,96.1,1,False,Random forest,0.9379197129475715,3
+FY2026 Q3,Hawaii,89.3,87.7,1,False,Random forest,0.9207716258608528,4
+FY2026 Q3,Ks-Mo,92.5,97.0,0,False,Random forest,0.914678498511906,5
+FY2026 Q3,Ohio 2,94.2,97.0,0,False,Random forest,0.8483014562496741,6
+FY2026 Q3,Illinois 2,94.7,97.1,0,False,Random forest,0.8222737759422825,7
+FY2026 Q3,Illinois 1,93.2,96.5,0,False,Random forest,0.8211550996562262,8
+FY2026 Q3,New York 2,94.1,89.3,1,False,Random forest,0.8131345190040581,9
+FY2026 Q3,Ohio 1,94.6,95.2,1,False,Random forest,0.7877950422275485,10
+FY2026 Q3,Florida 1,94.8,97.1,0,False,Random forest,0.7723927008663475,11
+FY2026 Q3,Connecticut,90.8,96.9,0,False,Random forest,0.7385852911599471,12
+FY2026 Q3,New Jersey,93.6,97.4,0,False,Random forest,0.6705364199368724,13
+FY2026 Q3,Michigan 1,95.5,97.6,0,False,Random forest,0.6097347876320613,14
+FY2026 Q3,Indiana,95.5,96.8,0,False,Random forest,0.5971788434725088,15
+FY2026 Q3,Texas 1,95.3,96.9,0,False,Random forest,0.5912882429378845,16
+FY2026 Q3,New York 1,93.3,97.3,0,False,Random forest,0.548376537510662,17
+FY2026 Q3,California 4,94.4,98.3,0,False,Random forest,0.5407660027897937,18
+FY2026 Q3,Nv-Ut,93.1,98.2,0,False,Random forest,0.5140634047341855,19
+FY2026 Q3,Wisconsin,96.0,94.4,1,False,Random forest,0.44696549574672934,20
+FY2026 Q3,South Carolina,95.8,97.1,0,False,Random forest,0.35095253493706013,21
+FY2026 Q3,Louisiana,96.9,97.7,0,False,Random forest,0.3493760139081848,22
+FY2026 Q3,Florida 2,96.8,98.4,0,False,Random forest,0.34887498481555906,23
+FY2026 Q3,Ma-Ri,95.7,96.4,1,False,Random forest,0.34579887036633766,24
+FY2026 Q3,Ky-Wv,95.2,97.6,0,False,Random forest,0.3275328993846454,25
+FY2026 Q3,California 5,96.0,96.9,0,False,Random forest,0.3219845264626018,26
+FY2026 Q3,Texas 2,96.6,98.6,0,False,Random forest,0.307260474495939,27
+FY2026 Q3,De-Pa2,96.6,97.0,0,False,Random forest,0.254234026397887,28
+FY2026 Q3,Michigan 2,97.1,98.0,0,False,Random forest,0.23762471491254403,29
+FY2026 Q3,Georgia,96.5,97.9,0,False,Random forest,0.22936210582113759,30
+FY2026 Q3,Texas 3,98.0,98.9,0,False,Random forest,0.22388081895013273,31
+FY2026 Q3,Washington,96.3,98.1,0,False,Random forest,0.20572133693610786,32
+FY2026 Q3,Ia-Ne-Sd,97.5,95.3,1,True,Random forest,0.2025212905123395,33
+FY2026 Q3,Ar-Ok,95.8,97.8,0,False,Random forest,0.19940789317663604,34
+FY2026 Q3,Maryland,97.7,98.1,0,False,Random forest,0.19473199151063394,35
+FY2026 Q3,Virginia,95.5,96.9,0,False,Random forest,0.19348997447267025,36
+FY2026 Q3,Tennessee,97.0,98.0,0,False,Random forest,0.19262952808522246,37
+FY2026 Q3,California 2,97.2,98.2,0,False,Random forest,0.19032715761957186,38
+FY2026 Q3,California 3,96.4,98.8,0,False,Random forest,0.18802274168201477,39
+FY2026 Q3,Co-Wy,96.4,97.8,0,False,Random forest,0.18643048756462316,40
+FY2026 Q3,Az-Nm,97.1,98.7,0,False,Random forest,0.1845279677301675,41
+FY2026 Q3,North Carolina,96.6,98.3,0,False,Random forest,0.1839531593312391,42
+FY2026 Q3,Me-Nh-Vt,96.4,97.8,0,False,Random forest,0.18346169553669003,43
+FY2026 Q3,New York 3,97.2,97.9,0,False,Random forest,0.17976623528761038,44
+FY2026 Q3,California 1,97.4,98.4,0,False,Random forest,0.17696776293568894,45
+FY2026 Q3,California 6,97.6,98.9,0,False,Random forest,0.1757335789286391,46
+FY2026 Q3,Mn-Nd,97.7,98.5,0,False,Random forest,0.17567363027153654,47
+FY2026 Q3,Pennsylvania 1,97.6,98.5,0,False,Random forest,0.16904797892902743,48
+FY2026 Q3,Id-Mt-Or,98.2,98.5,0,False,Random forest,0.1593247995203803,49
+FY2026 Q3,Al-Ms,96.9,98.0,0,False,Random forest,0.15055901885562828,50
+FY2026 Q4,Hawaii,87.7,87.1,1,False,Random forest,0.8951922623248467,1
+FY2026 Q4,Alaska,88.4,91.5,1,False,Random forest,0.861824979776695,2
+FY2026 Q4,Puerto Rico,92.5,96.1,1,False,Random forest,0.8018241659510177,3
+FY2026 Q4,New York 2,89.3,98.7,0,False,Random forest,0.5184151163555883,4
+FY2026 Q4,Florida 3,96.1,94.7,1,False,Random forest,0.4213929898331369,5
+FY2026 Q4,Connecticut,96.9,98.2,0,False,Random forest,0.33753679274391674,6
+FY2026 Q4,California 5,96.9,98.0,0,False,Random forest,0.3282782129157616,7
+FY2026 Q4,Ohio 1,95.2,96.8,0,False,Random forest,0.3206845922181938,8
+FY2026 Q4,Wisconsin,94.4,95.8,1,False,Random forest,0.3198859392322044,9
+FY2026 Q4,California 4,98.3,97.7,0,False,Random forest,0.28320680159462264,10
+FY2026 Q4,Ks-Mo,97.0,96.9,0,False,Random forest,0.258894779072912,11
+FY2026 Q4,Ia-Ne-Sd,95.3,97.9,0,False,Random forest,0.24345639189844415,12
+FY2026 Q4,Florida 1,97.1,97.0,0,False,Random forest,0.23483656047897764,13
+FY2026 Q4,Texas 1,96.9,98.0,0,False,Random forest,0.1799347715425874,14
+FY2026 Q4,Ohio 2,97.0,96.0,1,True,Random forest,0.16844205884337377,15
+FY2026 Q4,Illinois 2,97.1,98.2,0,False,Random forest,0.1659736742817325,16
+FY2026 Q4,New York 1,97.3,98.9,0,False,Random forest,0.15016789365199623,17
+FY2026 Q4,Illinois 1,96.5,97.8,0,False,Random forest,0.14643944072210904,18
+FY2026 Q4,Nv-Ut,98.2,98.4,0,False,Random forest,0.13033381028425678,19
+FY2026 Q4,Indiana,96.8,96.1,1,True,Random forest,0.12489097711928902,20
+FY2026 Q4,Id-Mt-Or,98.5,98.3,0,False,Random forest,0.11040381644260959,21
+FY2026 Q4,New Jersey,97.4,98.6,0,False,Random forest,0.10195905347655757,22
+FY2026 Q4,Texas 3,98.9,99.1,0,False,Random forest,0.0995244948273805,23
+FY2026 Q4,Maryland,98.1,98.2,0,False,Random forest,0.0967219976671627,24
+FY2026 Q4,Pennsylvania 1,98.5,98.2,0,False,Random forest,0.09258081260072841,25
+FY2026 Q4,Louisiana,97.7,98.3,0,False,Random forest,0.09144719698037747,26
+FY2026 Q4,De-Pa2,97.0,97.8,0,False,Random forest,0.09022188175522951,27
+FY2026 Q4,Mn-Nd,98.5,98.3,0,False,Random forest,0.08737712503225577,28
+FY2026 Q4,New York 3,97.9,98.8,0,False,Random forest,0.08638639475321282,29
+FY2026 Q4,Ma-Ri,96.4,98.2,0,False,Random forest,0.07885323398047919,30
+FY2026 Q4,California 1,98.4,97.6,0,False,Random forest,0.07783305115119929,31
+FY2026 Q4,Michigan 2,98.0,98.4,0,False,Random forest,0.07405130182799644,32
+FY2026 Q4,Al-Ms,98.0,97.2,0,False,Random forest,0.07257800409644896,33
+FY2026 Q4,California 6,98.9,98.7,0,False,Random forest,0.07110113268604387,34
+FY2026 Q4,California 2,98.2,98.0,0,False,Random forest,0.07059926482319602,35
+FY2026 Q4,Tennessee,98.0,97.9,0,False,Random forest,0.0699344604332597,36
+FY2026 Q4,Ky-Wv,97.6,97.3,0,False,Random forest,0.06703279989011303,37
+FY2026 Q4,Co-Wy,97.8,96.3,1,True,Random forest,0.06261454559414972,38
+FY2026 Q4,Michigan 1,97.6,97.9,0,False,Random forest,0.062019052441807505,39
+FY2026 Q4,Virginia,96.9,98.4,0,False,Random forest,0.058587842065643374,40
+FY2026 Q4,Florida 2,98.4,98.5,0,False,Random forest,0.058271672686942846,41
+FY2026 Q4,Az-Nm,98.7,98.8,0,False,Random forest,0.057174183165378985,42
+FY2026 Q4,Georgia,97.9,98.2,0,False,Random forest,0.05443008037265286,43
+FY2026 Q4,South Carolina,97.1,98.4,0,False,Random forest,0.053633240479778375,44
+FY2026 Q4,Ar-Ok,97.8,97.9,0,False,Random forest,0.051963989769852316,45
+FY2026 Q4,North Carolina,98.3,98.4,0,False,Random forest,0.05142432535181163,46
+FY2026 Q4,Texas 2,98.6,98.4,0,False,Random forest,0.05134514462767727,47
+FY2026 Q4,Me-Nh-Vt,97.8,98.0,0,False,Random forest,0.05128547210735494,48
+FY2026 Q4,California 3,98.8,98.6,0,False,Random forest,0.049429440842490256,49
+FY2026 Q4,Washington,98.1,97.0,0,False,Random forest,0.04826578145318153,50
