@@ -1,0 +1,6 @@
+feature_set,validation_hits_of_20,validation_new_hits,historical_test_hits_of_20,historical_test_new_hits,rolling_hits_of_60,rolling_new_hits
+Full report model,19,1,10,0,45,1
+Add area category,19,1,10,0,44,1
+No prior area rate,19,1,10,0,45,1
+No year or quarter,18,0,11,0,45,0
+Raw four lags only,17,2,10,0,41,2
