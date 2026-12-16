@@ -1,6 +1,7 @@
-.ipynb_checkpoints/
 __pycache__/
-.DS_Store
+*.py[cod]
+.ipynb_checkpoints/
 .venv/
-work/
-*.pyc
+venv/
+.DS_Store
+*.log

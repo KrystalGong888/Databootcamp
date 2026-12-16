@@ -1,133 +1,114 @@
-"""Replay historical USPS review lists from the executed notebooks."""
+"""USPS Package Services. Run with streamlit run app.py."""
 
 from pathlib import Path
-
 import pandas as pd
 import streamlit as st
+from src.review import review_results
 
-from src.usps import BASELINE, TARGET, load_data, make_examples, pooled_metrics, review_choices
+root = Path(__file__).resolve().parent
+data = pd.read_csv(root / "results/test_rankings.csv")
+st.set_page_config(page_title="Postal Review Lab", layout="wide")
+st.caption("DATA BOOTCAMP   /   USPS PACKAGE SERVICES   /   FY2026")
+view = st.radio("Explore", ["Review list", "Model insights", "Project report"],
+                horizontal=True, label_visibility="collapsed")
 
-ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT / "results"
-st.set_page_config(page_title="USPS district review", page_icon="📬", layout="wide")
+if view == "Review list":
+    st.header("Which districts need a review?")
+    st.write("Choose a list of districts to call. How many will fall below 96.5% on-time delivery?")
+    a, b, c = st.columns(3)
+    quarter = a.selectbox("Target quarter", [3, 4], format_func=lambda q: f"FY2026 Q{q}")
+    method = b.selectbox("Ranking method", data.method.unique())
+    k = c.slider("Districts to review", 1, 50, 10)
+    show = st.checkbox("Show actual outcomes", value=True)
 
+    period = data[data.fiscal_quarter == quarter]
+    rows = period[period.method == method]
+    selected = rows[rows["rank"] <= k]
+    if show:
+        stats = review_results(rows, k)
+        a, b, c, d = st.columns(4)
+        a.metric("Cases found", f"{stats['hits']} / {rows.below.sum()}")
+        b.metric("Gain", f"{stats['gain']:.1%}")
+        c.metric("Precision", f"{stats['precision']:.1%}")
+        d.metric("Lift vs. random", f"{stats['lift']:.2f}×")
+        st.write(f"The list caught **{stats['new_hits']} of {rows.new_drop.sum()} new drops** from at or above 96.5% to below it.")
 
-def show_table(frame):
-    st.dataframe(frame, hide_index=True, width="stretch")
+    fields = ["rank", "district", "area", "lag1"]
+    if method != "Prior rate":
+        fields.append("score")
+    if show:
+        fields += ["on_time_pct", "below", "new_drop"]
+    table = selected[fields].rename(columns={
+        "rank": "Rank", "district": "District", "area": "Area", "lag1": "Prior %",
+        "score": "Risk score", "on_time_pct": "Actual %", "below": "Below 96.5%",
+        "new_drop": "New drop"
+    })
+    st.dataframe(table.round(3), hide_index=True)
+    st.caption("The benchmark takes the lowest prior rates. Models take the highest scores. Ties go in alphabetical order.")
+    st.caption("To save this list, use Download as CSV in the table toolbar.")
 
-
-def show_metrics(pairs):
-    for column, (label, value) in zip(st.columns(len(pairs)), pairs):
-        column.metric(label, value)
-
-
-def replay():
-    data = pd.concat([pd.read_csv(RESULTS / f) for f in
-                      ("test_rankings.csv", "patchtst_rankings.csv")], ignore_index=True)
-    period = st.sidebar.selectbox("Test period", ["Both quarters", *sorted(data.quarter.unique())])
-    if period != "Both quarters":
-        data = data[data.quarter == period]
-    model = st.sidebar.selectbox("Ranking method", data.model.unique().tolist())
-    k = st.sidebar.slider("Reviews per quarter", 1, 50, 10)
-    reveal = st.sidebar.toggle("Reveal actual outcomes", value=False)
-
-    ranked = data[data.model == model].copy()
-    selected = ranked[ranked["rank"] <= k].copy()
-    label = "FY2026 Q3 and Q4" if period == "Both quarters" else period
-    st.title("Which districts would you review?")
-    st.write(f"**{label}**   ·   {model}   ·   {k} of 50 districts per quarter")
-    st.caption("Each list uses the preceding quarter’s published results. Names break score ties.")
-    if not reveal:
-        st.info("Choose a review list first, then switch on ‘Reveal actual outcomes’ to score it.")
-    if reveal:
-        comparison = pooled_metrics(data, k).reset_index()
-        row = comparison[comparison.model == model].iloc[0]
-        n_cases = int(ranked.below_target.sum())
-        n_new = int(ranked.new_drop.sum())
-        show_metrics([("Cases found", f"{int(row.hits)} / {n_cases}"),
-                      ("New drops found", f"{int(row.new_hits)} / {n_new}"),
-                      ("Precision", f"{row.precision:.0%}"), ("Lift", f"{row.lift:.2f}×")])
-        st.subheader("Same review budget for all methods")
-        table = comparison[["model", "hits", "new_hits", "precision", "recall", "lift"]].copy()
-        table["precision"] = table.precision.map("{:.1%}".format)
-        table["recall"] = table.recall.map("{:.1%}".format)
-        table["lift"] = table.lift.map("{:.2f}×".format)
-        table.columns = ["Method", "Cases found", "New drops", "Precision", "Recall", "Lift"]
-        show_table(table)
-        st.caption("Precision measures hits per review. Recall measures the share of cases found. "
-                   "Lift compares precision with the below-cutoff share of all districts in the selected period.")
-    st.subheader("District review list")
-    listing = selected[["quarter", "rank", "district", "previous_rate"]].copy()
-    listing.columns = ["Quarter", "Rank", "District", "Previous rate"]
-    listing["Previous rate"] = listing["Previous rate"].map("{:.1f}%".format)
-    if model == "PatchTST":
-        listing["Forecast"] = selected.forecast_pct.map("{:.2f}%".format)
-    elif model != BASELINE:
-        listing["Risk score"] = selected.score.map("{:.3f}".format)
-        st.caption("Classifier scores determine priority. They may be poorly calibrated as probabilities.")
-    if reveal:
-        listing["Actual rate"] = selected.actual_rate.map("{:.1f}%".format)
-        listing["Outcome"] = selected.below_target.map({0: "At or above", 1: "Repeat"})
-        listing.loc[selected.new_drop, "Outcome"] = "New drop"
-    show_table(listing)
-    st.download_button("Download this review list", listing.to_csv(index=False).encode("utf-8"),
-                       file_name="usps_review_list.csv", mime="text/csv")
-    if reveal:
-        missed = ranked[ranked.new_drop & (ranked["rank"] > k)]
-        st.subheader("New drops outside the list")
+    if show:
+        st.subheader("Same quarter, same budget")
+        comparison = {}
+        for name, group in period.groupby("method", sort=False):
+            comparison[name] = review_results(group, k)
+        results = pd.DataFrame(comparison).T
+        results.columns = ["Reviews", "Hits", "New drops found", "Precision %", "Gain %", "Lift"]
+        results["Precision %"] = (100 * results["Precision %"]).round(1)
+        results["Gain %"] = (100 * results["Gain %"]).round(1)
+        st.dataframe(results.round(2))
+        st.write("**Gain** measures the share of all shortfalls found. **Precision** measures the share of calls that found one. **Lift** divides precision by this quarter’s shortfall rate.")
+        missed = rows[rows.new_drop & (rows["rank"] > k)]
+        st.write("**New drops outside the list**")
         if missed.empty:
-            st.success("This list includes all the new drops in the selected period.")
+            st.write("The list includes all districts that just fell below 96.5%.")
         else:
-            reduced = missed[["quarter", "district", "rank", "previous_rate", "actual_rate"]].copy()
-            reduced.columns = ["Quarter", "District", "Rank", "Previous (%)", "Actual (%)"]
-            show_table(reduced)
+            for _, row in missed.iterrows():
+                st.write(f"{row.district} (rank {row['rank']}) fell from {row.lag1:.1f}% to {row.on_time_pct:.1f}%.")
+    st.caption("Historical exercise using the preceding published report. Ten calls per quarter is a planning assumption.")
 
+elif view == "Model insights":
+    st.header("How did the tree make its decision?")
+    st.write("Choose a district to follow the two decisions in our fitted tree.")
+    a, b = st.columns(2)
+    quarter = a.selectbox("Target quarter", [3, 4], format_func=lambda q: f"FY2026 Q{q}")
+    period = data[data.fiscal_quarter == quarter]
+    districts = sorted(period.district.unique())
+    example = "New York 2" if quarter == 3 else "Indiana"
+    district = b.selectbox("District", districts, index=districts.index(example), key=f"district_{quarter}")
+    ranks = period[period.district == district].set_index("method")
+    row = ranks.loc["Decision tree"]
+    st.write(f"**1. Same quarter last year**  {row.lag4:.1f}%")
+    # Follow the two splits from the tree in Notebook 02.
+    if row.lag4 <= 95.45:
+        st.write("The rate was at or below 95.45%. Follow the left branch.")
+        st.write(f"**2. Recent change**  {row.lag2:.1f}% to {row.lag1:.1f}% ({row.change:+.1f} percentage points).")
+        if row.change <= -0.45:
+            st.write("The rate fell by at least 0.45 points. Follow the left branch.")
+        else:
+            st.write("The decline rule was not met. Follow the right branch.")
+    else:
+        st.write("The rate was above 95.45%. Follow the right branch.")
+        branch = "left" if quarter <= 3 else "right"
+        st.write(f"**2. Target quarter**  Q{quarter}. The tree separates Q1–Q3 from Q4. Follow the {branch} branch.")
+    st.write(f"**Tree score**  {row.score:.3f}. In this leaf, {row.score:.1%} of training records fell below the cutoff.")
+    st.image(str(root / "figures/tree.png"))
+    st.caption("Each box shows training counts in the order [met cutoff, below cutoff].")
+    st.subheader(f"{district} in FY2026 Q{quarter}")
+    st.write(f"The actual rate was **{row.on_time_pct:.1f}%**. A review requires a rank of ten or better under our original budget.")
+    st.dataframe(ranks[["rank"]].rename(columns={"rank": "Rank out of 50"}))
 
-def pilot():
-    st.title("What if two slots went to prevention?")
-    st.write("The standard list takes the ten lowest prior rates. The alternative first chooses "
-             "two districts at or just above 96.5%, then fills eight places by lowest remaining rate.")
-    st.warning("Exploratory replay. We proposed this policy after seeing the misses. "
-               "The four FY2026 quarters include both validation and test data.")
-    fy = make_examples(load_data(ROOT / "data" / "usps_quarterly.csv"))
-    fy = fy[fy.fiscal_year == 2026]
-    reserve = st.sidebar.toggle("Reserve two of ten slots", value=True)
-    label = "Reserve two" if reserve else "Lowest ten"
-    frames = [review_choices(g, k=10, reserved=2 if reserve else 0)
-              for _, g in fy.groupby("quarter")]
-    chosen = pd.concat(frames, ignore_index=True)
-    expected = pd.read_csv(RESULTS / "reserved_slots.csv")
-    expected = expected[expected.rule == label].set_index("quarter")
-    actual = chosen.groupby("quarter")[["below_target", "new_drop"]].sum()
-    assert (actual.to_numpy() == expected.loc[actual.index, ["hits", "new_hits"]].to_numpy()).all()
-    st.subheader(f"FY2026  ·  {label}")
-    show_metrics([("Reviews", len(chosen)),
-                  ("Cases found", f"{int(chosen.below_target.sum())} / {int(fy.below_target.sum())}"),
-                  ("New drops found", f"{int(chosen.new_drop.sum())} / {int(fy.new_drop.sum())}")])
-    table = expected.reset_index()[["quarter", "hits", "new_hits", "new_districts"]].copy()
-    table.columns = ["Quarter", "Cases found", "New drops", "Newly below cutoff"]
-    show_table(table)
-    quarter = st.selectbox("Inspect a quarter", sorted(fy.quarter.unique(), reverse=True))
-    review = chosen[chosen.quarter == quarter].copy()
-    review["selection"] = review.reserved.map({True: "Reserved", False: "Lowest remaining rate"})
-    review["outcome"] = review.below_target.map({0: "At or above", 1: "Repeat"})
-    review.loc[review.new_drop, "outcome"] = "New drop"
-    view = review[["district", "selection", "previous_rate", "actual_rate", "outcome"]].copy()
-    view.columns = ["District", "Selection", "Previous (%)", "Actual (%)", "Outcome"]
-    show_table(view)
-    st.caption("Each decision uses only the prior percentage and district name. Compare Q1 and Q4 "
-               "to see how the reserved slots affect total hits.")
+    st.subheader("What did the random forest use?")
+    st.image(str(root / "figures/importance.png"))
+    st.write("The year-ago rate and fiscal quarter were the two strongest signals. This chart describes the separate forest model. It cannot identify what caused local delays.")
 
-
-st.sidebar.header("USPS  /  Package Services")
-page = st.sidebar.radio("Explore", ["Model comparison", "Reserved slots"])
-st.sidebar.caption("Historical replay  ·  FY2026")
-if page == "Model comparison":
-    replay()
 else:
-    pilot()
-st.divider()
-st.caption(f"We screen for district rates below {TARGET}%. A new drop has a prior rate of at least "
-           f"{TARGET}%. A repeat was already below. The annual USPS target serves as a common "
-           "research threshold. This is a classroom exercise with historical reports.")
+    report = (root / "REPORT.md").read_text(encoding="utf-8")
+    for paragraph in report.split("\n\n"):
+        if paragraph.startswith("!["):
+            image_path = paragraph.split("](")[1].split(")")[0]
+            st.image(str(root / image_path))
+        else:
+            st.markdown(paragraph)
+
 st.markdown("[USPS quarterly reports](https://about.usps.com/what/performance/service-performance/)")
