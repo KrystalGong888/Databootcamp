@@ -61,7 +61,3 @@ python -m jupyter lab
 | source_url | Official quarterly table used for that observation |
 
 The inputs are four lagged district rates, the latest change in percentage points, the four-quarter mean, the prior area rate, the target year and quarter. The model never sees the target quarter's district or area rate. All scores are sorted from high to low. For the benchmark, the score is the negative prior rate. Alphabetical district order breaks ties.
-
-## Course references
-
-We used the [project brief in the syllabus](https://jfkoehler.github.io/bootcamp_fa_26/syllabus.html), [KNN and scaling](https://jfkoehler.github.io/bootcamp_fa_26/knn_classification.html), [logistic regression](https://jfkoehler.github.io/bootcamp_fa_26/logistic_regression_lesson_updated.html), [tree rules and gain](https://jfkoehler.github.io/bootcamp_fa_26/intro_decision_tree_updated.html), [ensemble comparison](https://jfkoehler.github.io/bootcamp_fa_26/ensemble_learning_lift_gain_b.html), [time-ordered splits](https://jfkoehler.github.io/bootcamp_fa_26/electricity_forecasting.html) and [Streamlit](https://jfkoehler.github.io/bootcamp_fa_26/streamlit_og.html).
